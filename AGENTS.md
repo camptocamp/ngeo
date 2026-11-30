@@ -20,8 +20,17 @@ procedure of `docs/developer-guide.md`.
 The `gh-pages` branch contains thousands of build artifacts and is very slow to
 check out. Never create a worktree or checkout of this branch; update
 `index.html` with Git plumbing (`git hash-object`, `git mktree`,
-`git commit-tree` on top of the branch tip) and push the resulting commit to
-`gh-pages`. The CI preserves the rest of the tree when it republishes.
+`git commit-tree`).
+
+The branch must contain **exactly one commit**: the publish jobs rewrite the
+branch as an amended root commit (`git reset --mixed <root>`, `git add <dir>`,
+`git commit --amend`, `git push --force`), so anything committed as an extra
+commit on top of the tip — including an `index.html` edit — is silently
+discarded by the next publish. To change `index.html`, rebuild the whole tree
+of the current (single) commit with the edited file and create a **new root
+commit** (`git commit-tree` without `-p`), then force-push it to `gh-pages`.
+This is also the way to prune stale directories (`<old version>`,
+`refs/pull/<merged PR>`): they otherwise accumulate forever in the root tree.
 
 ## Version branches
 
