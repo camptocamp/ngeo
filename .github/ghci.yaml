@@ -17,7 +17,7 @@ pull-request-links:
 
 clean:
   git:
-    - folder: refs/pull/{name}
+    - folder: refs/pull/{name}/merge
       amend: true
     - folder: refs/heads/{name}
       amend: true
