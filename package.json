@@ -202,7 +202,7 @@
     "svg-inline-loader": "0.8.2",
     "svgo": "3.3.5",
     "svgo-loader": "3.0.3",
-    "terser": "5.16.9",
+    "terser": "5.51.3",
     "terser-webpack-plugin": "4.2.3",
     "tinycolor2": "1.5.2",
     "ts-node": "10.9.2",
