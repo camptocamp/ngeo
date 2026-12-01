@@ -270,9 +270,9 @@ jobs:
         if: env.HAS_SECRETS == 'HAS_SECRETS'
 
       - id: branch
-        run: echo "branch=${GITHUB_REF}" >> $GITHUB_OUTPUT
-        env:
-          GITHUB_REF: ${{ github.head_ref || github.ref_name }}
+        # The site stores the builds under the complete git ref (refs/heads/...,
+        # refs/pull/<number>/merge), as used by the links of .github/ghci.yaml.
+        run: echo "branch=${{ github.ref }}" >> $GITHUB_OUTPUT
         if: env.HAS_SECRETS == 'HAS_SECRETS'
 
       - run: git rm -rf ${{ steps.branch.outputs.branch }} || true
