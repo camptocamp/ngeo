@@ -1,0 +1,6 @@
+# Ignore the committed development TLS key, it is not a real credential.
+secrets:
+  - id: private-key
+    paths:
+      - private.key
+    statement: Self-signed development TLS key committed to be able to run the webpack dev server in https.
